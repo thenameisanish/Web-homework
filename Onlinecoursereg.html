@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Online Course Enrollment - Anish</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        fieldset {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 10px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 6px;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+
+        input[type="submit"] {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            padding: 8px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e74c3c;
+        }
+
+        #expdetails_anish {
+            min-height: 80px;
+            field-sizing: content;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Online Course Enrollment</h1>
+
+    <form onsubmit="return validateform_anish()">
+        <fieldset>
+            <legend><strong>Student Details</strong></legend>
+            <label for="name_anish">Student Name:</label>
+            <input type="text" id="name_anish" placeholder="Enter your full name">
+            <label for="email_anish">Email:</label>
+            <input type="email" id="email_anish" placeholder="example@gmail.com">
+            <label for="course_anish">Course Name:</label>
+            <select id="course_anish">
+                <option value="" disabled selected>-- Select Course --</option>
+                <option>Web Development</option>
+                <option>Digital Marketing</option>
+                <option>Machine Learning</option>
+                <option>UI/UX Designing</option>
+            </select>
+            <label>Mode of Study:</label>
+            <input type="radio" name="mode_anish" value="Online"> Online
+            <input type="radio" name="mode_anish" value="Offline"> Offline
+            <label>Previous Experience:</label>
+            <input type="radio" name="exp_anish" value="Yes" onclick="showBox()"> Yes
+            <input type="radio" name="exp_anish" value="No" onclick="hideBox()"> No
+            <div id="expbox_anish">
+                <label for="expdetails_anish">Experience Details:</label>
+                <textarea id="expdetails_anish" placeholder="Insert your details here"></textarea>
+            </div>
+
+            <input type="submit" value="Enroll">
+        </fieldset>
+    </form>
+
+    <script>
+        function showBox() {
+            document.getElementById("expbox_anish").style.display = "block";
+        }
+        function hideBox() {
+            document.getElementById("expbox_anish").style.display = "none";
+        }
+        function validateform_anish() {
+            let name = document.getElementById("name_anish").value;
+            let email = document.getElementById("email_anish").value;
+            let course = document.getElementById("course_anish").value;
+            let mode = document.querySelector('input[name="mode_anish"]:checked');
+            let experience = document.querySelector('input[name="exp_anish"]:checked');
+            let details = document.getElementById("expdetails_anish").value;
+                if (name === "") 
+                {
+                alert("Name is required");
+                return false;
+            }
+             let emailPattern = /\S+@\S+\.\S+/;
+             if (!emailPattern.test(email)) 
+             {
+                alert("Please enter valid email");
+                return false;
+            }
+             if (course === "") 
+             {
+                alert("Please select a course");
+                return false;
+            }
+             if (!mode) 
+             {
+                alert("Please select mode of study");
+                return false;
+            }
+            if (!experience) 
+            {
+                alert("Please select previous experience");
+                return false;
+            }
+             if (experience.value === "Yes" && details === "") 
+             {
+                alert("Please enter experience details");
+                return false;
+            }
+           alert("Enrollment Successful");
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

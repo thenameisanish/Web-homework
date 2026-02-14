@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Booking form-Anish</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        fieldset {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            padding: 8px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> Hospital Booking Form</h1>
+    <form onsubmit="return validateform_anish()">
+
+        <fieldset>
+            <legend> <strong> Patient Details</strong></legend>
+            <label for="name_anish"> Patient Name:</label>
+            <input type="text" id="name_anish" placeholder="Patient's Name" required>
+            <label for="phone_anish"> Phone Number:</label>
+            <input type="text" id="phone_anish">
+            <label for="age_anish"> Age:</label>
+            <input type="number" id="age_anish" placeholder="Age" required>
+            <label for="dpt_anish"> Department:</label>
+            <select id="dpt_anish">
+                <option value="" disabled selected>---SELECT DEPARTMENT------</option>
+                <option value="OPD"> OPD</option>
+                <option value="ENT">ENT</option>
+                <option value="Cardiology"> Cardiology</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Emergency">Emergency</option>
+
+            </select>
+            <label for="date_anish">Appointment Date:</label>
+            <input type="date" id="date_anish" required>
+            <label for="time_anish"> Time Slot:</label>
+            <input type="time" id="time_anish">
+            <input type="submit" value="submit">
+        </fieldset>
+    </form>
+    <script>
+        function validateform_anish() {
+            let name = document.getElementById("name_anish").value;
+            let age = document.getElementById("age_anish").value;
+            let phone = document.getElementById("phone_anish").value;
+            let dpt = document.getElementById("dpt_anish").value;
+            let time = document.getElementById("time_anish").value;
+            let date = document.getElementById("date_anish").value;
+
+            let namePattern = /^[A-Za-z ]+$/;
+            if (!namePattern.test(name)) {
+                alert("Please Enter valid Name");
+                return false;
+            }
+            if (age < 1 || age > 100) 
+            {
+                alert("Please enter valid age");
+                return false;
+            }
+            let selectedDate = new Date(date);
+            let today = new Date();
+            today.setHours(0, 0, 0, 0);
+            let maxDate = new Date();
+            maxDate.setMonth(maxDate.getMonth() + 1);
+            maxDate.setHours(0, 0, 0, 0);
+            if (selectedDate < today) 
+            {
+                alert("You cannot select a past date!");
+                return false;
+            }
+            else if (selectedDate > maxDate) 
+            {
+                alert("You can only book appointments within one month from today!");
+                return false;
+            }
+
+            let phonepattern = /^(98|97)\d{8}$/;
+            if (!phonepattern.test(phone)) 
+            {
+                alert("Please enter valid Phone number");
+                return false;
+            }
+            if (!dpt) 
+            {
+                alert("Please Select department");
+                return false;
+            }
+            if (!time) 
+            {
+                alert("please Select time slot");
+                return false;
+            }
+            alert("Appointment booked sucessfully for " + name);
+            return true;
+        }  
+    </script>
+</body>
+
+</html>

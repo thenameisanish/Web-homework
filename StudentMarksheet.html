@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark Sheet Generator - Anish</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        fieldset {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        input,
+        button {
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #e74c3c;
+        }
+
+        #outputanish {
+            margin-top: 20px;
+            font-weight: bold;
+            background: white;
+            padding: 15px;
+            width: 400px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Student Mark Sheet Generator</h2>
+    <form onsubmit="return generateMarksheet_anish()">
+        <fieldset>
+            <legend><strong>Student Details</strong></legend>
+            <label for="nameanish">Student Name:</label>
+            <input type="text" id="nameanish" required>
+            <label for="rollanish">Roll Number:</label>
+            <input type="number" id="rollanish" required>
+            <label for="englishanish">Marks in English:</label>
+            <input type="number" id="englishanish" min="0" max="100" required>
+            <label for="mathanish">Marks in Math:</label>
+            <input type="number" id="mathanish" min="0" max="100" required>
+            <label for="scienceanish">Marks in Science:</label>
+            <input type="number" id="scienceanish" min="0" max="100" required>
+            <button type="submit">Calculate</button>
+        </fieldset>
+    </form>
+ <div id="outputanish"></div>
+
+    <script>
+        function generateMarksheet_anish() {
+            let name = document.getElementById("nameanish").value;
+            let roll = document.getElementById("rollanish").value;
+            let english = Number(document.getElementById("englishanish").value);
+            let math = Number(document.getElementById("mathanish").value);
+            let science = Number(document.getElementById("scienceanish").value);
+            let total = english + math + science;
+            let percentage = total / 3;
+            let result = "Fail";
+            if (english >= 40 && math >= 40 && science >= 40) {
+                result = "Pass";
+            }
+            let grade;
+            if (percentage >= 80)
+             {
+           grade = "A";
+            } else if (percentage >= 60) 
+            {
+                grade = "B";
+            } else if (percentage >= 40) 
+            {
+                grade = "C";
+            } 
+            else {
+                grade = "Fail";
+            }
+            document.getElementById("outputanish").innerHTML =
+                "Student Marksheet:<br>" +
+                "Name: " + name + "<br>" +
+                "Roll No: " + roll + "<br>" +
+                "Total: " + total + "<br>" +
+                "Percentage: " + percentage.toFixed(2) + "%<br>" +
+                "Result: " + result + "<br>" +
+                "Grade: " + grade;
+
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>

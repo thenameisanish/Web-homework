@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SIM Card Registration - Anish</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        fieldset {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        input[type="submit"] {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>SIM Card Registration Form</h2>
+
+<form onsubmit="return validateForm_Anish()">
+
+<fieldset>
+<legend><strong>Customer Details</strong></legend>
+
+Full Name:
+<input type="text" id="fullname_Anish" name="fullname_Anish" placeholder="Enter your name" >
+
+Date of Birth:
+<input type="date" id="dob_Anish"  name="dob_Anish" >
+
+Citizenship Number:
+<input type="text" id="citizen_Anish" name="citizen_Anish" placeholder="Enter Citizenship Number">
+
+SIM Type:<br>
+<input type="radio" name="simtype_Anish" value="Prepaid"> Prepaid
+<input type="radio" name="simtype_Anish" value="Postpaid"> Postpaid
+<br><br>
+
+Nationality:
+<select id="nationality_Anish" name="nationality_Anish">
+    <option value="" disabled selected>-- Select Nationality --</option>
+    <option value="Nepali">Nepali</option>
+    <option value="Indian">Indian</option>
+    <option value="Pakistani">Pakistani</option>
+</select>
+<br><br>
+
+<input type="checkbox" id="terms_Anish" name="terms_Anish">
+I Accept all Terms and Conditions
+<br><br>
+
+<input type="submit" value="Register">
+
+</fieldset>
+</form>
+
+<script>
+
+function validateForm_Anish() {
+
+    let name = document.getElementById("fullname_Anish").value;
+    let dob = document.getElementById("dob_Anish").value;
+    let citizen = document.getElementById("citizen_Anish").value;
+    let simSelected = document.querySelector('input[name="simtype_Anish"]:checked');
+
+    let nationality = document.getElementById("nationality_Anish").value;
+    let terms = document.getElementById("terms_Anish").checked;
+    let namePattern = /^[A-Za-z ]+$/;
+    if (name === "" || !namePattern.test(name)) 
+    {
+        alert("Name must contain only letters");
+        return false;
+    }
+if (citizen === "" || !numberPattern.test(citizen)) {
+    alert("Citizenship number must be exactly 10 digits");
+    return false;
+}
+ if (dob === "") {
+        alert("Please select Date of Birth");
+        return false;
+    }
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 18) 
+    {
+        alert("Age must be 18 or above");
+        return false;
+    }
+
+    if (!simSelected) 
+    {
+        alert("Please select SIM type");
+        return false;
+    }
+
+    
+    if (nationality === "") 
+    {
+        alert("Please select Nationality");
+        return false;
+    }
+    if (!terms) 
+    {
+        alert("You must accept Terms and Conditions");
+        return false;
+    }
+
+    alert("SIM Registration Successful!");
+    return true;
+}
+
+</script>
+
+</body>
+</html>
